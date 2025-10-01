@@ -1,0 +1,87 @@
+Case study i tamamladığında github reposu linkini paylaşmanı ve docker ile hazırlamış olduğun case in çalışabilir halde olmasını bekliyoruz. İyi çalışmalar.
+
+
+Appointment Reminder Service
+
+Amacı :
+
+Bu proje, kullanıcıların oluşturduğu randevulara yönelik otomatik hatırlatma sistemini arka planda çalışan job’larla yöneten bir servis geliştirmeyi amaçlar. Reminder’lar, randevudan 24 saat ve 1 saat önce otomatik olarak kullanıcıya "gönderilmiş gibi" loglanacaktır.
+
+Kullanılacak Teknolojiler
+
+Backend Framework: NestJS
+
+ORM: TypeORM
+
+Database: PostgreSQL
+
+Queue & Job Management: BullMQ
+
+Redis Client: ioredis
+
+Queue UI: bull-board
+
+Proje Gereksinimleri
+
+1. Kullanıcı sistemi, auth login/register
+2. Randevu yönetimi (appointment)
+
+Randevu oluşturulurken:
+
+Kullanıcı ID alınır
+
+Randevu tarihi belirlenir
+
+Başlık ve açıklama girilir
+
+Oluşturulduğunda otomatik olarak 2 reminder job yaratılır:
+
+24 saat önce
+
+1 saat önce
+
+3. Reminder Sistemi
+
+Reminder Jobs
+
+Her randevu için iki job yaratılmalı:
+
+24 saat önce
+
+1 saat önce
+
+Job’lar BullMQ ile delayed olarak zamanlanmalı
+
+Job çalıştığında consola şu şekilde log atmalı:
+
+[ReminderService] 24 saat kaldı → Kullanıcı: Ahmet Mehmet, Randevu: Dişçi Kontrolü
+
+4. Bull-board UI
+
+BullMQ job’ları takip etmek için bull-board entegre edilmeli
+
+localhost:3000/queues adresinden ulaşılabilmeli
+
+Reminder job’ların ne zaman çalışacağını ve sonuçlarını UI üzerinden gözlemleyebilmeliyiz
+
+5-Randevu silinince ilgili job’ları iptal etme
+
+6- Retry Mekanizması (işlemin hatalı olduğu senaryo oluşturulup job başarısız olursa 2 kere daha denesin)
+
+Proje Github’a yüklenecek (public erişim)
+
+README dosyasında:
+
+Kurulum talimatları
+
+Kullanılan teknolojiler
+
+API örnekleri (Postman collection veya swagger)
+
+Açıklayıcı veri modeli
+
+Test edilebilir bir şekilde çalışan lokal ortam
+
+Docker üzerinden çalışabilir olması.
+
+

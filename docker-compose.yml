@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: appointment-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: appointment_reminder
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - appointment-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: appointment-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - appointment-network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: appointment-app
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      DB_DATABASE: appointment_reminder
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      JWT_SECRET: appointment-reminder-secret-key-2025
+      JWT_EXPIRES_IN: 24h
+      PORT: 3000
+      NODE_ENV: development
+    networks:
+      - appointment-network
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+volumes:
+  postgres_data:
+
+networks:
+  appointment-network:
+    driver: bridge
+
